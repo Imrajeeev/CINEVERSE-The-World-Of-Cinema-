@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cineverse — User Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        body {
+            background: #111;
+            color: #eee;
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+        }
+        
+        main {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        h1 {
+            color: #ff5252;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: #222;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+            margin-bottom: 20px;
+        }
+        
+        .card h2 {
+            color: #ff5252;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+        /* Profile Section */
+        
+        .profile-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .profile-pic {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff5252;
+            font-size: 48px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-pic:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile-details p {
+            margin: 6px 0;
+        }
+        
+        .actions button {
+            background: #ff5252;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 8px 5px;
+            transition: background 0.3s;
+        }
+        
+        .actions button:hover {
+            background: #ff6b6b;
+        }
+        /* Tables and Lists */
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1a1a1a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th,
+        td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #333;
+        }
+        
+        th {
+            background: #ff5252;
+            color: white;
+        }
+        
+        .list-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .list-item {
+            background: #333;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        /* Modal */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        
+        .modal-content {
+            background: #222;
+            padding: 25px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 450px;
+            color: #eee;
+        }
+        
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+            padding: 10px;
+            background: #333;
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .continue-btn {
+            background: #444;
+            color: #eee;
+            padding: 6px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        
+        .continue-btn:hover {
+            background: #ff6b6b;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+
+        <div class="header-container">
+            <div class="logo"><a href="index.html">Cineverse</a></div>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="subscription.html">Subscription</a>
+            </nav>
+            <a id="auth-link" href="login.html">Login</a>
+        </div>
+    </header>
+
+    <main>
+        <h1>Welcome, <span id="user-display">User</span> 👋</h1>
+        <!-- 🎥 Currently Watching Section -->
+        <div class="card" id="current-watching-card" style="display:none;">
+            <h2>🎥 Currently Watching</h2>
+            <div id="current-watching-content" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+                <!-- Filled dynamically by JS -->
+            </div>
+        </div>
+
+
+        <div class="dashboard-grid">
+            <!-- PROFILE PANEL -->
+            <div class="card profile-card">
+                <div class="profile-pic" id="profile-pic">
+                    <span id="profile-initial">U</span>
+                    <img id="avatar-img" style="display:none;">
+                </div>
+                <input type="file" id="avatar-input" accept="image/*" style="display:none;">
+                <div class="profile-details">
+                    <p><strong>Username:</strong> <span id="user-display-2">User</span></p>
+                    <p><strong>Email:</strong> <span id="user-email">Not provided</span></p>
+                    <p><strong>Plan:</strong> <span id="plan-display">Free</span></p>
+                    <p><strong>Language:</strong> <span id="user-language">English</span></p>
+                    <p><strong>Theme:</strong> <span id="user-theme">Dark</span></p>
+                    <p><strong>Maturity Level:</strong> <span id="user-maturity">All</span></p>
+                    <p><strong>Profile Created:</strong> <span id="user-joined">N/A</span></p>
+                </div>
+                <div class="actions">
+                    <button id="edit-btn">Edit Profile</button>
+                    <button id="logout-btn">Logout</button>
+                </div>
+            </div>
+
+            <!-- MAIN PANEL -->
+            <div>
+                <div class="card">
+                    <h2>🎬 Continue Watching</h2>
+                    <div class="list-items" id="continue-list"></div>
+                </div>
+
+                <div class="card">
+                    <h2>❤️ My List</h2>
+                    <div class="list-items" id="my-list"></div>
+                </div>
+
+                <div class="card">
+                    <h2>📺 Watch History</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Episode</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h2>⚙️ Preferences</h2>
+                    <p><strong>Genres:</strong> <span id="genre-preferences">Action, Comedy</span></p>
+                    <p><strong>Autoplay Next:</strong> <span id="autoplay-next">Enabled</span></p>
+                    <p><strong>Autoplay Previews:</strong> <span id="autoplay-previews">Disabled</span></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Cineverse. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        // Load profile from localStorage
+        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+        if (!currentUser || !currentUser.username) {
+            alert("⚠️ Please log in to access your dashboard.");
+            window.location.href = "login.html";
+        }
+
+        // Basic info
+        document.getElementById("user-display").textContent = currentUser.username;
+        document.getElementById("user-display-2").textContent = currentUser.username;
+        document.getElementById("user-email").textContent = currentUser.email || "Not provided";
+        document.getElementById("plan-display").textContent = currentUser.plan || "Free";
+        document.getElementById("user-language").textContent = currentUser.language || "English";
+        document.getElementById("user-theme").textContent = currentUser.theme || "Dark";
+        document.getElementById("user-maturity").textContent = currentUser.maturity_level || "All";
+        document.getElementById("user-joined").textContent = currentUser.joinedDate || "Unknown";
+
+        // Avatar logic
+        const profileInitial = document.getElementById("profile-initial");
+        const avatarImg = document.getElementById("avatar-img");
+        if (currentUser.avatar) {
+            avatarImg.src = currentUser.avatar;
+            avatarImg.style.display = "block";
+            profileInitial.style.display = "none";
+        } else {
+            profileInitial.textContent = currentUser.username.charAt(0).toUpperCase();
+        }
+
+        // Avatar upload
+        const avatarInput = document.getElementById("avatar-input");
+        document.getElementById("profile-pic").addEventListener("click", () => avatarInput.click());
+        avatarInput.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const dataUrl = event.target.result;
+                    avatarImg.src = dataUrl;
+                    avatarImg.style.display = "block";
+                    profileInitial.style.display = "none";
+                    currentUser.avatar = dataUrl;
+                    localStorage.setItem("currentUser", JSON.stringify(currentUser));
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Populate watch history
+        const historyKey = `watchHistory_${currentUser.username}`;
+        const history = JSON.parse(localStorage.getItem(historyKey)) || [];
+        const historyTable = document.getElementById("history-table-body");
+        history.forEach(h => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+        <td>${h.title}</td>
+        <td>Episode ${h.episode}</td>
+        <td><a href="watch.html?id=${h.id}&ep=${h.episode}" class="continue-btn">Continue</a></td>
+      `;
+            historyTable.appendChild(row);
+        });
+
+        // Example My List & Continue Watching demo
+        const myList = currentUser.my_list || ["Naruto", "Demon Slayer", "One Piece"];
+        const continueList = currentUser.continue_watching || ["Jujutsu Kaisen — Ep 2", "Attack on Titan — Ep 4"];
+        const genrePrefs = currentUser.genres_preference || ["Action", "Comedy"];
+
+        document.getElementById("my-list").innerHTML = myList.map(item => `<div class='list-item'>${item}</div>`).join("");
+        document.getElementById("continue-list").innerHTML = continueList.map(item => `<div class='list-item'>${item}</div>`).join("");
+        document.getElementById("genre-preferences").textContent = genrePrefs.join(", ");
+        document.getElementById("autoplay-next").textContent = currentUser.autoplay_next ? "Enabled" : "Disabled";
+        document.getElementById("autoplay-previews").textContent = currentUser.autoplay_previews ? "Enabled" : "Disabled";
+
+        // Logout
+        document.getElementById("logout-btn").addEventListener("click", () => {
+            localStorage.removeItem("currentUser");
+            alert("👋 Logged out successfully!");
+            window.location.href = "index.html";
+        });
+
+        // Modal for editing
+        const modal = document.createElement("div");
+        modal.className = "modal";
+        modal.innerHTML = `
+      <div class="modal-content">
+        <h3>Edit Profile</h3>
+        <label>Username:</label>
+        <input id="edit-username" type="text" value="${currentUser.username}">
+        <label>Email:</label>
+        <input id="edit-email" type="email" value="${currentUser.email || ''}">
+        <label>Language:</label>
+        <select id="edit-language">
+          <option>English</option><option>Hindi</option><option>Japanese</option>
+        </select>
+        <label>Theme:</label>
+        <select id="edit-theme">
+          <option>Dark</option><option>Light</option>
+        </select>
+        <label>Maturity Level:</label>
+        <select id="edit-maturity">
+          <option>All</option><option>Teens</option><option>Kids</option>
+        </select>
+        <div class="modal-actions">
+          <button id="save-edit">Save</button>
+          <button id="cancel-edit">Cancel</button>
+        </div>
+      </div>
+    `;
+        document.body.appendChild(modal);
+
+        document.getElementById("edit-btn").addEventListener("click", () => modal.style.display = "flex");
+        modal.querySelector("#cancel-edit").addEventListener("click", () => modal.style.display = "none");
+
+        modal.querySelector("#save-edit").addEventListener("click", () => {
+            currentUser.username = document.getElementById("edit-username").value.trim();
+            currentUser.email = document.getElementById("edit-email").value.trim();
+            currentUser.language = document.getElementById("edit-language").value;
+            currentUser.theme = document.getElementById("edit-theme").value;
+            currentUser.maturity_level = document.getElementById("edit-maturity").value;
+            localStorage.setItem("currentUser", JSON.stringify(currentUser));
+            alert("✅ Profile updated successfully!");
+            modal.style.display = "none";
+            window.location.reload();
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

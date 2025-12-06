@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subscribe — Cineverse</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        main {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        main h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #ff5252;
+        }
+        
+        main p {
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+        /* Subscription Plans */
+        
+        .plans-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 40px auto;
+            max-width: 900px;
+        }
+        
+        .plan-card {
+            background: #222;
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 30px 25px;
+            width: 300px;
+            color: #fff;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff5252;
+            box-shadow: 0 8px 16px rgba(255, 82, 82, 0.2);
+        }
+        
+        .plan-card.pro {
+            border-color: #ff5252;
+            box-shadow: 0 0 20px rgba(255, 82, 82, 0.5);
+            transform: scale(1.05);
+        }
+        
+        .plan-card h3 {
+            font-size: 24px;
+            color: #ff5252;
+            margin-bottom: 10px;
+        }
+        
+        .plan-card .price {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .plan-card .price small {
+            font-size: 16px;
+            color: #ccc;
+        }
+        
+        .plan-card ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+        
+        .plan-card ul li {
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+        
+        .plan-card ul li::before {
+            content: '✔ ';
+            color: #ff5252;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .select-btn {
+            background: #ff5252;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+        
+        .select-btn:hover {
+            background: #ff6b6b;
+        }
+        /* Email Form */
+        
+        .email-form {
+            max-width: 400px;
+            margin: 40px auto;
+            background: #222;
+            padding: 25px;
+            border-radius: 8px;
+        }
+        
+        .email-form input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 4px;
+            background: #333;
+            color: #fff;
+        }
+        
+        .email-form button {
+            background: #ff5252;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">Cineverse</a>
+            </div>
+            <a id="auth-link" href="login.html">Login</a>
+        </div>
+    </header>
+
+    <main>
+        <h1>Choose Your Plan</h1>
+        <p>Start your 14-day free trial today. Cancel anytime.</p>
+
+        <div class="plans-container">
+            <div class="plan-card" onclick="selectPlan('Basic')">
+                <h3>Basic</h3>
+                <p class="price">₹49.99<small>/month</small></p>
+                <ul>
+                    <li>✔ Standard Definition (SD)</li>
+                    <li>✔ Watch on 1 device</li>
+                    <li>✔ Full catalog access</li>
+                    <li>✘ No Downloads</li>
+                </ul>
+                <button class="select-btn">Select Basic</button>
+            </div>
+
+            <div class="plan-card pro" onclick="selectPlan('Pro')">
+                <h3>Pro (Best Value)</h3>
+                <p class="price">₹149.99<small>/month</small></p>
+                <ul>
+                    <li>✔ High Definition (HD/FHD)</li>
+                    <li>✔ Watch on 2 devices</li>
+                    <li>✔ Full catalog access</li>
+                    <li>✔ Mobile Downloads</li>
+                </ul>
+                <button class="select-btn">Select Pro</button>
+            </div>
+
+            <div class="plan-card" onclick="selectPlan('Premium')">
+                <h3>Premium</h3>
+                <p class="price">₹249.99<small>/month</small></p>
+                <ul>
+                    <li>✔ Ultra HD (4K)</li>
+                    <li>✔ Watch on 4 devices</li>
+                    <li>✔ Full catalog access</li>
+                    <li>✔ Mobile Downloads</li>
+                </ul>
+                <button class="select-btn">Select Premium</button>
+            </div>
+        </div>
+
+        <div class="email-form">
+            <p>Confirm your plan selection and enter your email to proceed to registration.</p>
+            <form id="subscription-form">
+                <input type="email" id="sub-email" placeholder="Your Email Address" required />
+                <button type="submit">Complete Subscription</button>
+            </form>
+        </div>
+
+        <p class="login-note">Already a member? <a href="index.html">Return to Home</a></p>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Cineverse. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Save selected plan (UPDATED to redirect to login/registration)
+        function selectPlan(plan) {
+            localStorage.setItem("selectedPlan", plan);
+            // In a real app, this redirects to a secure payment page
+            alert(`You selected the ${plan} plan! Redirecting to secure checkout...`);
+            // For this demonstration, we redirect to login to simulate a 'registration' after plan selection
+            window.location.href = "login.html";
+        }
+        // Email subscription logic
+        document.getElementById("subscription-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const email = document.getElementById("sub-email").value.trim();
+            if (email === "") {
+                alert("Please enter your email.");
+                return;
+            }
+
+            let subscribers = JSON.parse(localStorage.getItem("subscribers")) || [];
+            if (!subscribers.includes(email)) {
+                subscribers.push(email);
+                localStorage.setItem("subscribers", JSON.stringify(subscribers));
+
+                const plan = localStorage.getItem("selectedPlan") || "Free";
+                alert("Thank you for subscribing to the " + plan + " plan, " + email + "!");
+                document.getElementById("sub-email").value = "";
+                window.location.href = "index.html"; // redirect to homepage
+            } else {
+                alert("You are already subscribed!");
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="page-title">Watch Anime — Cineverse</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        /* New Watch Page Styles */
+        
+        .watch-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+        /* Adjust the main container for small screens */
+        
+        @media (max-width: 800px) {
+            .watch-container {
+                flex-direction: column;
+            }
+        }
+        
+        .video-main {
+            flex-grow: 1;
+        }
+        
+        .video-player {
+            width: 100%;
+            /* Use padding hack for 16:9 ratio */
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background-color: #000;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        /* Iframe for YouTube or other embed */
+        
+        .video-player iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .episode-info h1 {
+            color: #ff5252;
+            margin: 15px 0 5px;
+            font-size: 28px;
+        }
+        
+        .description p {
+            color: #ccc;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        /* NEW: Episode List Styles */
+        
+        .episode-list {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #333;
+        }
+        
+        .episode-list h3 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        #episode-list-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .episode-link {
+            background: #222;
+            padding: 8px 12px;
+            border-radius: 6px;
+            color: #ccc;
+            transition: all 0.2s;
+            white-space: nowrap;
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+        
+        .episode-link:hover {
+            background: #333;
+            color: #fff;
+            border-color: #555;
+        }
+        
+        .episode-link.active {
+            background: #ff5252;
+            color: white;
+            font-weight: bold;
+            border-color: #ff5252;
+        }
+        /* NEW: Comments Placeholder */
+        
+        .comments-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+        
+        .comments-section h2 {
+            color: #fff;
+            margin-bottom: 15px;
+        }
+        
+        .comment-box {
+            background: #222;
+            padding: 15px;
+            border-radius: 8px;
+            color: #ccc;
+        }
+        
+        .comment-box p {
+            margin: 5px 0;
+        }
+        
+        .comment-box button {
+            background: #ff5252;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        /* Related/Sidebar Styles (for context, already existed) */
+        
+        .related-content {
+            width: 300px;
+            flex-shrink: 0;
+        }
+        
+        @media (max-width: 800px) {
+            .related-content {
+                width: 100%;
+            }
+        }
+        
+        .related-content h2 {
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ff5252;
+            padding-bottom: 5px;
+        }
+        
+        .related-cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .related-cards-container .anime-card {
+            width: 100%;
+            height: 100px;
+            /* Fixed height for small related cards */
+            display: flex;
+            background: #222;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: none;
+        }
+        
+        .related-cards-container .anime-card a {
+            display: flex;
+            width: 100%;
+        }
+        
+        .related-cards-container .anime-card:hover {
+            transform: none;
+            background: #333;
+            box-shadow: none;
+        }
+        
+        .related-cards-container .anime-card img {
+            width: 100px;
+            height: 100%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .related-cards-container .anime-card .info {
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .related-cards-container .anime-card .info p {
+            display: none;
+            /* Hide synopsis in the small card for clean look */
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">Cineverse</a>
+            </div>
+            <a id="auth-link" href="login.html">Login</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="watch-container">
+
+            <div class="video-main">
+                <div class="video-player">
+                    <iframe id="video-player-iframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+
+                <div class="episode-info">
+                    <h1 id="anime-title">Loading Anime...</h1>
+                    <div class="description">
+                        <p id="anime-synopsis">Loading synopsis...</p>
+                    </div>
+
+                    <div class="episode-list">
+                        <div id="episode-list-container">
+                        </div>
+                    </div>
+
+                    <div class="comments-section">
+                        <h2>User Reviews & Comments</h2>
+                        <div class="comment-box">
+                            <p><strong>@Guest:</strong> Great episode! The animation was top-notch.</p>
+                            <p><strong>@LuffyFan:</strong> Where is the next episode?</p>
+                            <input type="text" placeholder="Write a comment..." style="width:100%; padding: 8px; border-radius: 4px; border: none; background: #333; color: white; margin-top: 10px;">
+                            <button>Post Comment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="related-content">
+                <h2>More Like This</h2>
+                <div id="related-cards" class="related-cards-container">
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Cineverse. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

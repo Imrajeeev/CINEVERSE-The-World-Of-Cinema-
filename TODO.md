@@ -1,0 +1,5 @@
+- [ ] Remove duplicate definitions of updateAuthLink function
+- [ ] Remove duplicate definitions of createCard function
+- [ ] Fix login form to set "currentUser" in localStorage after successful login/registration
+- [ ] Add element existence checks for popup event listeners to prevent errors on pages without nav-links or popups
+- [ ] Test the fixes by running the site and checking login/profile icon functionality
